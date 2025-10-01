@@ -1,0 +1,4 @@
+Primeira linha do arquivo.
+Esta é a segunda linha.
+Com uma quebra de linha interna.
+Última linha
