@@ -1,23 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_untils.c                             :+:      :+:    :+:   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ergamboa <ergamboa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 16:09:39 by ergamboa          #+#    #+#             */
-/*   Updated: 2025/10/01 16:13:56 by ergamboa         ###   ########.fr       */
+/*   Updated: 2025/10/08 14:47:23 by ergamboa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <unistd.h>
 #include <stddef.h>
-
-char	*ft_strchr(const char *s, int c);
-void	*ft_memcpy(void *dest, const void *src, size_t n);
-char	*ft_strjoin(char const *s1, char const *s2);
-unsigned int	ft_strlen(const char *s);
 
 char	*ft_strchr(const char *s, int c)
 {
@@ -75,10 +70,12 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (new_str);
 }
 
-unsigned int	ft_strlen(const char *s)
+size_t	ft_strlen(const char *s)
 {
-	unsigned int	i;
+	size_t	i;
 
+	if (!s)
+		return (0);
 	i = 0;
 	while (s[i] != '\0')
 	{
