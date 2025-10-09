@@ -10,10 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
-#include <unistd.h>
-#include <stddef.h>
-
 #include "get_next_line.h"
 
 char	*ft_strchr(const char *s, int c);
@@ -49,8 +45,6 @@ char	*read_and_stash(int fd, char *stash)
 	free(buffer);
 	return (stash);
 }
-
-
 
 char	*extract_line(char *stash)
 {
