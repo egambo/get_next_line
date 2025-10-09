@@ -26,7 +26,11 @@ char	*read_and_stash(int fd, char *stash)
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
+	{
+		if (stash)
+			free(stash);
 		return (NULL);
+	}
 	bytes_read = 1;
 	newline_ptr = ft_strchr(stash, '\n');
 	while (!newline_ptr && bytes_read > 0)
@@ -34,6 +38,8 @@ char	*read_and_stash(int fd, char *stash)
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read < 0)
 			return (free(buffer), free(stash), NULL);
+		if (bytes_read == 0)
+			break ;
 		buffer[bytes_read] = '\0';
 		temp = ft_strjoin(stash, buffer);
 		free(stash);
