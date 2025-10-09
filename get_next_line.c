@@ -106,19 +106,25 @@ char	*clean_stash(char *stash)
 
 char	*get_next_line(int fd)
 {
-    static char *stash = NULL;
+    static char *stash;
     char        *line;
 
+	stash = NULL
     if (fd < 0 || BUFFER_SIZE <= 0)
-        return (NULL);
-
+        if (stash)
+			free(stash);
+		stash = NULL;
+		return (NULL);
     stash = read_and_stash(fd, stash);
     if (!stash)
         return (NULL);
-
     line = extract_line(stash);
-
+	if (!line)
+	{
+		free(stash);
+		stash = NULL;
+		return (NULL);
+	}
     stash = clean_stash(stash);
-
     return (line);
 }
