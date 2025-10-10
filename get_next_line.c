@@ -12,17 +12,12 @@
 
 #include "get_next_line.h"
 
-char	*ft_strchr(const char *s, int c);
-void	*ft_memcpy(void *dest, const void *src, size_t n);
-char	*ft_strjoin(char const *s1, char const *s2);
-size_t	ft_strlen(const char *s);
-
 char	*read_and_stash(int fd, char *stash)
 {
 	char	*buffer;
 	ssize_t	bytes_read;
 	char	*temp;
-	char	*newline_ptr;
+	char	*newline;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
@@ -32,8 +27,8 @@ char	*read_and_stash(int fd, char *stash)
 		return (NULL);
 	}
 	bytes_read = 1;
-	newline_ptr = ft_strchr(stash, '\n');
-	while (!newline_ptr && bytes_read > 0)
+	newline = ft_strchr(stash, '\n');
+	while (!newline && bytes_read > 0)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read < 0)
@@ -46,7 +41,7 @@ char	*read_and_stash(int fd, char *stash)
 		if (!temp)
 			return (free(buffer), NULL);
 		stash = temp;
-		newline_ptr = ft_strchr(stash, '\n');
+		newline = ft_strchr(stash, '\n');
 	}
 	free(buffer);
 	return (stash);
@@ -109,13 +104,14 @@ char	*get_next_line(int fd)
     static char *stash;
     char        *line;
 
-	stash = NULL
     if (fd < 0 || BUFFER_SIZE <= 0)
-        if (stash)
+    {
+		if (stash)
 			free(stash);
 		stash = NULL;
 		return (NULL);
-    stash = read_and_stash(fd, stash);
+	}
+	stash = read_and_stash(fd, stash);
     if (!stash)
         return (NULL);
     line = extract_line(stash);
