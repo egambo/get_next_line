@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ergamboa <ergamboa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: egamboa- <eric@gamboas.info>               +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 14:49:29 by ergamboa          #+#    #+#             */
-/*   Updated: 2025/10/08 15:25:31 by ergamboa         ###   ########.fr       */
+/*   Updated: 2025/10/13 11:17:05 by egamboa-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,12 @@ char	*read_and_stash(int fd, char *stash)
 	char	*buffer;
 	ssize_t	bytes_read;
 	char	*temp;
-	char	*newline;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
-	{
-		if (stash)
-			free(stash);
-		return (NULL);
-	}
+		return (free(stash), NULL);
 	bytes_read = 1;
-	newline = ft_strchr(stash, '\n');
-	while (!newline && bytes_read > 0)
+	while (!ft_strchr(stash, '\n' && bytes_read > 0)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read < 0)
@@ -41,7 +35,6 @@ char	*read_and_stash(int fd, char *stash)
 		if (!temp)
 			return (free(buffer), NULL);
 		stash = temp;
-		newline = ft_strchr(stash, '\n');
 	}
 	free(buffer);
 	return (stash);
@@ -70,30 +63,21 @@ char	*extract_line(char *stash)
 
 char	*clean_stash(char *stash)
 {
-    char    *newline_ptr;
+    char    *newline;
     char    *new_stash;
     size_t  len_sobra;
 
-    newline_ptr = ft_strchr(stash, '\n');
-    if (!newline_ptr)
-    {
-        free(stash);
-        return (NULL);
-    }
-    newline_ptr++;
-    len_sobra = ft_strlen(newline_ptr);
+    newline = ft_strchr(stash, '\n');
+    if (!newline)
+        return (free(stash), NULL);
+    newline++;
+    len_sobra = ft_strlen(newline);
     if (len_sobra == 0)
-    {
-        free(stash);
-        return (NULL);
-    }
+        return (free(stash), NULL);
     new_stash = (char *)malloc(sizeof(char) * (len_sobra + 1));
     if (!new_stash)
-    {
-        free(stash);
-        return (NULL);
-    }
-    ft_memcpy(new_stash, newline_ptr, len_sobra);
+        return (free(stash), NULL);
+    ft_memcpy(new_stash, newline, len_sobra);
     new_stash[len_sobra] = '\0';
     free(stash);
     return (new_stash);

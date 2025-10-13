@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ergamboa <ergamboa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: egamboa- <eric@gamboas.info>               +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 14:52:06 by ergamboa          #+#    #+#             */
-/*   Updated: 2025/10/08 14:53:12 by ergamboa         ###   ########.fr       */
+/*   Updated: 2025/10/13 09:58:09 by egamboa-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-# include <unistd.h>
-# include <stdlib.h>
-# include <stddef.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <stddef.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42 
