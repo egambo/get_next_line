@@ -6,7 +6,7 @@
 /*   By: ergamboa <ergamboa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 16:09:39 by ergamboa          #+#    #+#             */
-/*   Updated: 2025/10/08 14:47:23 by ergamboa         ###   ########.fr       */
+/*   Updated: 2025/10/13 14:16:03 by ergamboa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	*ft_strchr(const char *s, int c)
 
 	i = 0;
 	if (!s)
-		return (NULL);	
+		return (NULL);
 	while (s[i])
 	{
 		if (s[i] == (char)c)
@@ -51,7 +51,7 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 
 static char	*ft_strdup_gnl(const char *s1)
 {
-   	char	*ptr;
+	char	*ptr;
 	size_t	len;
 
 	if (!s1)
